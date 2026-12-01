@@ -60,7 +60,7 @@ modules:
     difficulty: beginner
     estimated_duration: 10m
     topic: packages
-    task_kind: operate
+    task_kind: build
     learning_goals:
     - Add a local repository, install a package from it with apt, and purge an old package with its
       configuration.
