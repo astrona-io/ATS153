@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 260" width="860" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">From the sources list to an installed program</title>
+  <desc id="desc">Four boxes from left to right. The sources list in /etc/apt/sources.list.d names the repositories. apt update reads the index of each repository into the package lists in /var/lib/apt/lists. apt install looks up the package in the lists and fetches the .deb file. dpkg unpacks the files, such as /usr/bin/starport-beacon, and records them in its database.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .arrow { stroke: #5b6472; stroke-width: 1.5; fill: none; marker-end: url(#head); }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <rect class="box" x="20" y="40" width="180" height="150" rx="8"/>
+  <text class="strong" x="110" y="66" text-anchor="middle">Sources list</text>
+  <text class="code" x="110" y="96" text-anchor="middle">/etc/apt/</text>
+  <text class="code" x="110" y="114" text-anchor="middle">sources.list.d/</text>
+  <text x="110" y="148" text-anchor="middle">names the</text>
+  <text x="110" y="166" text-anchor="middle">repositories</text>
+  <path class="arrow" d="M200,115 L235,115"/>
+  <text class="code strong" x="218" y="225" text-anchor="middle">apt update</text>
+  <path class="arrow" d="M218,210 L218,125" stroke-dasharray="4 3"/>
+  <rect class="ask" x="240" y="40" width="180" height="150" rx="8"/>
+  <text class="strong" x="330" y="66" text-anchor="middle">Package lists</text>
+  <text class="code" x="330" y="96" text-anchor="middle">/var/lib/apt/</text>
+  <text class="code" x="330" y="114" text-anchor="middle">lists/</text>
+  <text x="330" y="148" text-anchor="middle">a copy of each</text>
+  <text x="330" y="166" text-anchor="middle">repository index</text>
+  <path class="arrow" d="M420,115 L455,115"/>
+  <text class="code strong" x="438" y="225" text-anchor="middle">apt install</text>
+  <path class="arrow" d="M438,210 L438,125" stroke-dasharray="4 3"/>
+  <rect class="box" x="460" y="40" width="180" height="150" rx="8"/>
+  <text class="strong" x="550" y="66" text-anchor="middle">Package file</text>
+  <text class="code" x="550" y="96" text-anchor="middle">starport-beacon_</text>
+  <text class="code" x="550" y="114" text-anchor="middle">1.2.0_all.deb</text>
+  <text x="550" y="148" text-anchor="middle">fetched from the</text>
+  <text x="550" y="166" text-anchor="middle">repository</text>
+  <path class="arrow" d="M640,115 L675,115"/>
+  <text class="code strong" x="658" y="225" text-anchor="middle">dpkg</text>
+  <path class="arrow" d="M658,210 L658,125" stroke-dasharray="4 3"/>
+  <rect class="ok" x="680" y="40" width="160" height="150" rx="8"/>
+  <text class="strong" x="760" y="66" text-anchor="middle">Installed files</text>
+  <text class="code" x="760" y="96" text-anchor="middle">/usr/bin/</text>
+  <text class="code" x="760" y="114" text-anchor="middle">starport-beacon</text>
+  <text x="760" y="148" text-anchor="middle">recorded in the</text>
+  <text x="760" y="166" text-anchor="middle">dpkg database</text>
+  <text class="label" x="20" y="252">apt update only refreshes the lists; apt install changes the system.</text>
+</svg>

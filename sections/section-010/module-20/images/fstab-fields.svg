@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" width="820" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">The six fields of an fstab line</title>
+  <desc id="desc">The line UUID=4c073ebc-... /mnt/cargo ext4 defaults,nofail 0 2 split into six boxes. Field 1 is the device, named by UUID. Field 2 is the mount point. Field 3 is the file system type. Field 4 holds the mount options. Field 5 is the dump flag, 0. Field 6 is the check order: 2 means check after the root file system.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .arrow { stroke: #5b6472; stroke-width: 1.5; fill: none; marker-end: url(#head); }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <rect class="ask" x="20" y="40" width="190" height="90" rx="8"/>
+  <text class="code strong" x="115" y="72" text-anchor="middle">UUID=4c07...be94</text>
+  <text x="115" y="105" text-anchor="middle">1 device</text>
+  <rect class="ok" x="220" y="40" width="120" height="90" rx="8"/>
+  <text class="code strong" x="280" y="72" text-anchor="middle">/mnt/cargo</text>
+  <text x="280" y="105" text-anchor="middle">2 mount point</text>
+  <rect class="box" x="350" y="40" width="90" height="90" rx="8"/>
+  <text class="code strong" x="395" y="72" text-anchor="middle">ext4</text>
+  <text x="395" y="105" text-anchor="middle">3 type</text>
+  <rect class="box" x="450" y="40" width="150" height="90" rx="8"/>
+  <text class="code strong" x="525" y="72" text-anchor="middle">defaults,nofail</text>
+  <text x="525" y="105" text-anchor="middle">4 options</text>
+  <rect class="box" x="610" y="40" width="85" height="90" rx="8"/>
+  <text class="code strong" x="652" y="72" text-anchor="middle">0</text>
+  <text x="652" y="105" text-anchor="middle">5 dump</text>
+  <rect class="box" x="705" y="40" width="95" height="90" rx="8"/>
+  <text class="code strong" x="752" y="72" text-anchor="middle">2</text>
+  <text x="752" y="105" text-anchor="middle">6 check</text>
+  <text x="20" y="170">The device by UUID, so the line still works when the disk gets another name.</text>
+  <text x="20" y="195"><tspan class="code">nofail</tspan>: the server still starts when the disk is missing.</text>
+  <text x="20" y="220">Check order <tspan class="code">2</tspan>: check this file system after the root file system (<tspan class="code">1</tspan>).</text>
+</svg>

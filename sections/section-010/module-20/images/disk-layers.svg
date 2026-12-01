@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">From an empty disk to a mounted folder</title>
+  <desc id="desc">Four steps from left to right. The empty disk /dev/disk/by-id/virtio-cargo-disk gets a GPT partition table with parted mklabel gpt. parted mkpart creates the partition virtio-cargo-disk-part1. mkfs.ext4 puts an ext4 file system on the partition. mount attaches the file system to the folder /mnt/cargo, where programs read and write files.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .arrow { stroke: #5b6472; stroke-width: 1.5; fill: none; marker-end: url(#head); }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <rect class="box" x="20" y="40" width="170" height="150" rx="8"/>
+  <text class="strong" x="105" y="68" text-anchor="middle">Disk</text>
+  <text class="code" x="105" y="100" text-anchor="middle">virtio-cargo-disk</text>
+  <text x="105" y="130" text-anchor="middle">empty, no</text>
+  <text x="105" y="150" text-anchor="middle">partition table</text>
+  <path class="arrow" d="M190,115 L225,115"/>
+  <rect class="ask" x="230" y="40" width="170" height="150" rx="8"/>
+  <text class="strong" x="315" y="68" text-anchor="middle">Partition</text>
+  <text class="code" x="315" y="100" text-anchor="middle">GPT table</text>
+  <text class="code" x="315" y="122" text-anchor="middle">...-part1</text>
+  <text x="315" y="150" text-anchor="middle">a range of the disk</text>
+  <path class="arrow" d="M400,115 L435,115"/>
+  <rect class="ask" x="440" y="40" width="170" height="150" rx="8"/>
+  <text class="strong" x="525" y="68" text-anchor="middle">File system</text>
+  <text class="code" x="525" y="100" text-anchor="middle">ext4</text>
+  <text class="code" x="525" y="122" text-anchor="middle">LABEL=cargo</text>
+  <text x="525" y="150" text-anchor="middle">files and folders</text>
+  <path class="arrow" d="M610,115 L645,115"/>
+  <rect class="ok" x="650" y="40" width="150" height="150" rx="8"/>
+  <text class="strong" x="725" y="68" text-anchor="middle">Mount point</text>
+  <text class="code" x="725" y="100" text-anchor="middle">/mnt/cargo</text>
+  <text x="725" y="150" text-anchor="middle">ready to use</text>
+  <text class="code" x="210" y="225" text-anchor="middle">parted mklabel</text>
+  <text class="code" x="210" y="243" text-anchor="middle">parted mkpart</text>
+  <text class="code" x="420" y="234" text-anchor="middle">mkfs.ext4</text>
+  <text class="code" x="630" y="234" text-anchor="middle">mount</text>
+  <text class="label" x="20" y="285">Each step needs the one before it. /etc/fstab repeats the last step at every boot.</text>
+</svg>

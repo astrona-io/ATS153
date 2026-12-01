@@ -1,0 +1,277 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats153-final
+course_id: ATS153
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats153-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Refresh the package lists.
+  source_readings:
+  - sections/section-010/module-10/course-010-packages-and-repositories.md
+  prompt: You added a repository line, and `apt show starport-beacon` still says `Unable to locate package`. Which command fixes that?
+  options:
+  - id: a
+    text: '`sudo apt upgrade`'
+    explanation: That upgrades installed packages; it does not read the new repository first.
+  - id: b
+    text: '`sudo apt update`'
+    explanation: Correct. It downloads the package lists of every repository.
+  - id: c
+    text: '`dpkg -l starport-beacon`'
+    explanation: That only lists installed packages.
+  - id: d
+    text: '`sudo reboot`'
+    explanation: '`apt` needs no reboot.'
+  correct_option: b
+  explanation: '`apt` only knows the packages in its lists, and `apt update` refreshes them.'
+- id: ats153-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find which package owns a file.
+  source_readings:
+  - sections/section-010/module-10/course-020-installing-and-removing-packages.md
+  prompt: Which command tells you which installed package put `/usr/bin/flight-clock` on the system?
+  options:
+  - id: a
+    text: '`dpkg -L /usr/bin/flight-clock`'
+    explanation: '`-L` takes a package name and lists its files.'
+  - id: b
+    text: '`apt search flight-clock`'
+    explanation: That searches package names and descriptions in the repositories.
+  - id: c
+    text: '`dpkg -S /usr/bin/flight-clock`'
+    explanation: Correct. `-S` searches the installed packages for the path.
+  - id: d
+    text: '`apt policy flight-clock`'
+    explanation: That shows versions of a package, not the owner of a file.
+  correct_option: c
+  explanation: '`dpkg -S <path>` finds the package that owns a file.'
+- id: ats153-final-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell remove and purge apart.
+  source_readings:
+  - sections/section-010/module-10/course-020-installing-and-removing-packages.md
+  prompt: After `sudo apt remove starport-legacy`, `dpkg -l` shows the package with the state `rc`. What does that mean?
+  options:
+  - id: a
+    text: The package is installed and has a pending upgrade
+    explanation: Installed packages show `ii`.
+  - id: b
+    text: The package was never installed
+    explanation: Then `dpkg -l` finds no line at all.
+  - id: c
+    text: The files are removed, but its configuration files are kept
+    explanation: Correct. `apt purge` removes them too.
+  - id: d
+    text: The package is broken and must be reinstalled
+    explanation: '`rc` is a normal state after `remove`.'
+  correct_option: c
+  explanation: '`remove` keeps the configuration files; `purge` deletes them as well.'
+- id: ats153-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find a disk by a stable name.
+  source_readings:
+  - sections/section-010/module-20/course-010-disks-and-partitions.md
+  prompt: Why do the commands of a script name a data disk as `/dev/disk/by-id/virtio-cargo-disk` and not as `/dev/vdb`?
+  options:
+  - id: a
+    text: The short name can change when disks are added or removed
+    explanation: Correct. The name in `/dev/disk/by-id/` comes from the disk serial number.
+  - id: b
+    text: '`/dev/vdb` needs `sudo` and the stable name does not'
+    explanation: Both are device files with the same permissions.
+  - id: c
+    text: '`parted` refuses short names'
+    explanation: '`parted` accepts both.'
+  - id: d
+    text: The stable name is faster to read
+    explanation: Both point to the same device.
+  correct_option: a
+  explanation: Short names follow the order in which Linux finds disks; stable names follow the disk itself.
+- id: ats153-final-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Create a partition table and a partition.
+  source_readings:
+  - sections/section-010/module-20/course-010-disks-and-partitions.md
+  prompt: Which commands give an empty disk a GPT partition table and one partition that fills it?
+  options:
+  - id: a
+    text: '`mkfs.ext4` and then `mount`'
+    explanation: These create and attach a file system; they need a partition first.
+  - id: b
+    text: '`parted --script <disk> mklabel gpt`, then `parted --script <disk> mkpart cargo ext4 1MiB 100%`'
+    explanation: Correct. `mklabel` writes the table and `mkpart` adds the partition.
+  - id: c
+    text: '`lsblk` and then `blkid`'
+    explanation: These only read.
+  - id: d
+    text: '`parted <disk> print` twice'
+    explanation: '`print` only shows the table.'
+  correct_option: b
+  explanation: The partition table comes first, then the partition, then the file system.
+- id: ats153-final-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Format and mount a partition.
+  source_readings:
+  - sections/section-010/module-20/course-020-filesystems-and-mounting.md
+  prompt: You ran `sudo mkfs.ext4 -L cargo <partition>` and `sudo mkdir /mnt/cargo`. What makes the files of the new file system appear in `/mnt/cargo`?
+  options:
+  - id: a
+    text: '`sudo blkid <partition>`'
+    explanation: That only prints the label, UUID and type.
+  - id: b
+    text: '`sudo chown student:student /mnt/cargo`'
+    explanation: That changes the owner of the folder; nothing is attached yet.
+  - id: c
+    text: '`sudo findmnt /mnt/cargo`'
+    explanation: That only shows what is mounted there.
+  - id: d
+    text: '`sudo mount <partition> /mnt/cargo`'
+    explanation: Correct. Mounting attaches the file system to the folder.
+  correct_option: d
+  explanation: '`mount` attaches a file system to a mount point; `umount` detaches it.'
+- id: ats153-final-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Write a safe fstab line.
+  source_readings:
+  - sections/section-010/module-20/course-030-mounting-at-boot.md
+  prompt: Which `/etc/fstab` line mounts a data file system at boot and still lets the server start when the disk is missing?
+  options:
+  - id: a
+    text: '`/dev/vdb1 /mnt/cargo ext4 defaults 0 2`'
+    explanation: The short name can change, and without `nofail` a missing disk stops the boot.
+  - id: b
+    text: '`UUID=<uuid> /mnt/cargo ext4 defaults 0 2`'
+    explanation: Without `nofail`, a missing disk stops the boot in an emergency shell.
+  - id: c
+    text: '`UUID=<uuid> /mnt/cargo ext4 defaults,nofail 0 2`'
+    explanation: Correct. The UUID stays the same, and `nofail` lets the boot go on without the disk.
+  - id: d
+    text: '`UUID=<uuid> ext4 /mnt/cargo defaults,nofail 0 2`'
+    explanation: The mount point is the second field and the type the third.
+  correct_option: c
+  explanation: Name the device by `UUID=` or `LABEL=` and add `nofail` to disks the system does not need to start.
+- id: ats153-final-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Test an fstab change before a reboot.
+  source_readings:
+  - sections/section-010/module-20/course-030-mounting-at-boot.md
+  prompt: You added a line to `/etc/fstab`. Which pair of commands checks it without a reboot?
+  options:
+  - id: a
+    text: '`sudo findmnt --verify` and then `sudo mount -a`'
+    explanation: Correct. The first checks every line, the second mounts what is not mounted yet.
+  - id: b
+    text: '`cat /etc/fstab` and then `lsblk`'
+    explanation: These show the file and the disks but check nothing.
+  - id: c
+    text: '`sudo umount -a` and then `sudo reboot`'
+    explanation: A reboot with a broken line may stop in an emergency shell.
+  - id: d
+    text: '`sudo blkid` and then `df -h`'
+    explanation: These do not read `/etc/fstab`.
+  correct_option: a
+  explanation: Run `sudo systemctl daemon-reload` if `findmnt --verify` says systemd still uses the old version.
+- id: ats153-final-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Check a host key on the first login.
+  source_readings:
+  - sections/section-010/module-30/course-010-ssh-login-and-host-keys.md
+  prompt: '`ssh` asks `Are you sure you want to continue connecting (yes/no/[fingerprint])?` on the first login to a server. What should you do before you answer `yes`?'
+  options:
+  - id: a
+    text: Type the password of the user first
+    explanation: '`ssh` asks for the password only after this question.'
+  - id: b
+    text: Compare the fingerprint with the one the server administrator gives you
+    explanation: Correct. It proves you reach the real server.
+  - id: c
+    text: Run `ssh-keygen -R` for the host
+    explanation: That removes saved keys; there are none yet.
+  - id: d
+    text: Create a new key pair
+    explanation: Your own key pair has nothing to do with the host key.
+  correct_option: b
+  explanation: After `yes`, `ssh` saves the host key in `~/.ssh/known_hosts` and checks it on every later login.
+- id: ats153-final-q10
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read a changed host key warning.
+  source_readings:
+  - sections/section-010/module-30/course-010-ssh-login-and-host-keys.md
+  prompt: '`ssh` prints `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!`. What does it mean?'
+  options:
+  - id: a
+    text: The password of the user has changed
+    explanation: The warning is about the host key, not the password.
+  - id: b
+    text: Your private key has expired
+    explanation: SSH keys of this kind do not expire.
+  - id: c
+    text: The SSH server is not running
+    explanation: Then the connection is refused.
+  - id: d
+    text: The host key differs from the one saved in `known_hosts`
+    explanation: Correct. Ask the administrator before you remove the old key with `ssh-keygen -R`.
+  correct_option: d
+  explanation: A rebuilt server or another machine at the same address both change the host key.
+- id: ats153-final-q11
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Log in with a key pair.
+  source_readings:
+  - sections/section-010/module-30/course-020-key-based-login.md
+  prompt: Which file on the server does `ssh-copy-id ops@10.30.1.20` add your public key to?
+  options:
+  - id: a
+    text: '`~ops/.ssh/authorized_keys`'
+    explanation: Correct. `sshd` accepts the keys listed there for `ops`.
+  - id: b
+    text: '`~ops/.ssh/known_hosts`'
+    explanation: That file holds host keys of other servers.
+  - id: c
+    text: '`/etc/ssh/sshd_config`'
+    explanation: That is the configuration of the server.
+  - id: d
+    text: '`~ops/.ssh/id_ed25519`'
+    explanation: That would be a private key of `ops`.
+  correct_option: a
+  explanation: The private key stays on your machine; only the public key goes to the server.
+- id: ats153-final-q12
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Write an SSH client configuration.
+  source_readings:
+  - sections/section-010/module-30/course-030-ssh-client-config.md
+  prompt: '`~/.ssh/config` has the block `Host depot`, `HostName 10.30.1.20`, `User ops`. Which command copies `notes.txt` to the home folder of `ops` on that server?'
+  options:
+  - id: a
+    text: '`scp notes.txt depot`'
+    explanation: Without the colon, `scp` makes a local copy named `depot`.
+  - id: b
+    text: '`scp depot:notes.txt .`'
+    explanation: That copies from the server to your machine.
+  - id: c
+    text: '`scp notes.txt depot:`'
+    explanation: Correct. The colon marks the remote side, and the block fills in the address and the user.
+  - id: d
+    text: '`ssh depot notes.txt`'
+    explanation: That tries to run `notes.txt` as a command on the server.
+  correct_option: c
+  explanation: '`ssh`, `scp` and `ssh -G` read the same `~/.ssh/config`.'

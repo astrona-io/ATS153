@@ -1,0 +1,171 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats153-010-01
+course_id: ATS153
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Install Software With apt
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats153-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell the roles of dpkg and apt apart.
+  source_readings:
+  - sections/section-010/module-10/course-010-packages-and-repositories.md
+  prompt: Which program finds a package in the repositories, works out what else it needs and asks `dpkg` to install it?
+  options:
+  - id: a
+    text: '`apt`'
+    explanation: Correct. `apt` is the package manager; `dpkg` does the unpacking.
+  - id: b
+    text: '`dpkg-deb`'
+    explanation: That builds and inspects single `.deb` files.
+  - id: c
+    text: '`tee`'
+    explanation: That writes its input to a file.
+  - id: d
+    text: '`systemctl`'
+    explanation: That manages services, not packages.
+  correct_option: a
+  explanation: '`apt` works with repositories and dependencies; `dpkg` installs single package files and keeps the database.'
+- id: ats153-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Refresh the package lists after adding a repository.
+  source_readings:
+  - sections/section-010/module-10/course-010-packages-and-repositories.md
+  prompt: You added a new `.list` file to `/etc/apt/sources.list.d/`, but `apt show` still says `Unable to locate package`. What is missing?
+  options:
+  - id: a
+    text: A reboot of the server
+    explanation: No reboot is needed for `apt`.
+  - id: b
+    text: '`sudo apt upgrade`'
+    explanation: That installs newer versions of installed packages; it does not read a new repository first.
+  - id: c
+    text: '`sudo apt update`'
+    explanation: Correct. It downloads the index of every repository in the list.
+  - id: d
+    text: '`dpkg -L`'
+    explanation: That lists the files of an installed package.
+  correct_option: c
+  explanation: '`apt` only knows the packages in its package lists, and `apt update` refreshes them.'
+- id: ats153-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a one-line repository entry.
+  source_readings:
+  - sections/section-010/module-10/course-010-packages-and-repositories.md
+  prompt: What does the option `trusted=yes` do in the line `deb [trusted=yes] file:/srv/lab-repo ./`?
+  options:
+  - id: a
+    text: It makes the repository the only one apt uses
+    explanation: Other repositories in the list still work.
+  - id: b
+    text: It installs every package of the repository
+    explanation: A repository line installs nothing.
+  - id: c
+    text: It gives the repository priority 1000
+    explanation: Priorities are set elsewhere; this repository gets the normal 500.
+  - id: d
+    text: It makes apt accept the repository without a signature check
+    explanation: Correct. Use it only for a local test repository.
+  correct_option: d
+  explanation: '`trusted=yes` turns off the signature check, so it is only safe for a repository you control.'
+- id: ats153-010-01-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read the output of apt policy.
+  source_readings:
+  - sections/section-010/module-10/course-010-packages-and-repositories.md
+  prompt: '`apt policy starport-beacon` shows `Installed: (none)` and `Candidate: 1.2.0`. What does it mean?'
+  options:
+  - id: a
+    text: Version 1.2.0 is installed and up to date
+    explanation: Installed is `(none)`, so nothing is installed.
+  - id: b
+    text: The package is not installed, and `apt install` would install version 1.2.0
+    explanation: Correct. The candidate is the version apt would choose.
+  - id: c
+    text: Version 1.2.0 was removed, but its configuration files remain
+    explanation: That state shows as `rc` in `dpkg -l`.
+  - id: d
+    text: The repository has no package with that name
+    explanation: Then apt would say `Unable to locate package`.
+  correct_option: b
+  explanation: '`Installed` is the version on the system and `Candidate` the version `apt install` would choose.'
+- id: ats153-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the package that owns a file.
+  source_readings:
+  - sections/section-010/module-10/course-020-installing-and-removing-packages.md
+  prompt: You find the program `/usr/bin/flight-clock` and want to know which package put it there. Which command answers that?
+  options:
+  - id: a
+    text: '`dpkg -S /usr/bin/flight-clock`'
+    explanation: 'Correct. It prints `starport-chronometer: /usr/bin/flight-clock`.'
+  - id: b
+    text: '`dpkg -L /usr/bin/flight-clock`'
+    explanation: '`dpkg -L` takes a package name and lists its files.'
+  - id: c
+    text: '`apt search /usr/bin/flight-clock`'
+    explanation: '`apt search` looks in package names and descriptions, not in installed files.'
+  - id: d
+    text: '`apt show flight-clock`'
+    explanation: There is no package with that name; the program and the package have different names.
+  correct_option: a
+  explanation: '`dpkg -S` searches the database of installed files and names the owning package.'
+- id: ats153-010-01-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell apt remove and apt purge apart.
+  source_readings:
+  - sections/section-010/module-10/course-020-installing-and-removing-packages.md
+  prompt: After `sudo apt remove starport-legacy`, `dpkg -l starport-legacy` shows the state `rc`. What does that mean?
+  options:
+  - id: a
+    text: The package is installed and wanted
+    explanation: That state is `ii`.
+  - id: b
+    text: The package failed to install
+    explanation: A failed install shows an uppercase error letter or a half-installed state.
+  - id: c
+    text: The program files are removed, but the configuration files remain
+    explanation: Correct. `apt purge` removes them too.
+  - id: d
+    text: The package is held at its version
+    explanation: A held package shows `h` as its first letter.
+  correct_option: c
+  explanation: '`r` means removal was asked for, and `c` means only the configuration files are left.'
+- id: ats153-010-01-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know which package commands need sudo.
+  source_readings:
+  - sections/section-010/module-10/course-010-packages-and-repositories.md
+  - sections/section-010/module-10/course-020-installing-and-removing-packages.md
+  prompt: Which of these commands needs `sudo`?
+  options:
+  - id: a
+    text: '`apt search starport`'
+    explanation: Searching only reads the package lists.
+  - id: b
+    text: '`dpkg -l starport-beacon`'
+    explanation: This only reads the dpkg database.
+  - id: c
+    text: '`apt policy starport-beacon`'
+    explanation: This only reads the package lists.
+  - id: d
+    text: '`apt install starport-beacon`'
+    explanation: Correct. Installing changes the system, so it needs `root`.
+  correct_option: d
+  explanation: Commands that only read the lists or the database run as a normal user; install, remove, purge and update need `sudo`.

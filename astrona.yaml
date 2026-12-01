@@ -1,0 +1,193 @@
+# Course manifest for ATS153 - Linux Fundamentals: Packages, Disks And Remote Access (ATP028).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to the Ubuntu manual pages.
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS153
+  title: 'Linux Fundamentals: Packages, Disks And Remote Access'
+  maturity: alpha
+  description: 'Beginner reading, labs and knowledge checks for Packages, Disks And Remote Access,
+    the sixth domain of Linux Fundamentals: apt packages, disks and mounts, and SSH remote access.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Packages, Disks And Remote Access
+  description: 'Beginner reading, labs and knowledge checks for Packages, Disks And Remote Access,
+    the sixth domain of Linux Fundamentals: apt packages, disks and mounts, and SSH remote access.'
+  status: alpha
+  content:
+  - type: reading
+    title: Packages, Disks And Remote Access
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: Install Software With apt
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: Packages And Repositories
+    path: sections/section-010/module-10/course-010-packages-and-repositories.md
+  - type: reading
+    title: Installing And Removing Packages
+    path: sections/section-010/module-10/course-020-installing-and-removing-packages.md
+  - type: reading
+    title: Install Packages From A Local Repository — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Install Packages From A Local Repository
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: packages
+    task_kind: operate
+    learning_goals:
+    - Add a local repository, install a package from it with apt, and purge an old package with its
+      configuration.
+    tags:
+    - linux
+    - packages
+    - apt
+    - dpkg
+    resources:
+    - name: apt
+      url: https://manpages.ubuntu.com/manpages/noble/man8/apt.8.html
+    - name: dpkg
+      url: https://manpages.ubuntu.com/manpages/noble/man1/dpkg.1.html
+  - type: reading
+    title: Install Packages From A Local Repository — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Install Software With apt'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Disks, Partitions And Mounts
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Disks And Partitions
+    path: sections/section-010/module-20/course-010-disks-and-partitions.md
+  - type: reading
+    title: Filesystems And Mounting
+    path: sections/section-010/module-20/course-020-filesystems-and-mounting.md
+  - type: reading
+    title: Mounting At Boot
+    path: sections/section-010/module-20/course-030-mounting-at-boot.md
+  - type: reading
+    title: Partition, Format And Mount A Disk — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Partition, Format And Mount A Disk
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 10m
+    topic: disks
+    task_kind: build
+    learning_goals:
+    - Partition an empty disk, create an ext4 file system on it and mount it at every boot with /etc/fstab.
+    tags:
+    - linux
+    - disks
+    - parted
+    - fstab
+    resources:
+    - name: parted
+      url: https://manpages.ubuntu.com/manpages/noble/man8/parted.8.html
+    - name: mkfs.ext4
+      url: https://manpages.ubuntu.com/manpages/noble/man8/mkfs.ext4.8.html
+    - name: mount
+      url: https://manpages.ubuntu.com/manpages/noble/man8/mount.8.html
+    - name: fstab
+      url: https://manpages.ubuntu.com/manpages/noble/man5/fstab.5.html
+  - type: reading
+    title: Partition, Format And Mount A Disk — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Disks, Partitions And Mounts'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Remote Access With SSH
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: SSH Login And Host Keys
+    path: sections/section-010/module-30/course-010-ssh-login-and-host-keys.md
+  - type: reading
+    title: Key-Based Login
+    path: sections/section-010/module-30/course-020-key-based-login.md
+  - type: reading
+    title: SSH Client Configuration
+    path: sections/section-010/module-30/course-030-ssh-client-config.md
+  - type: reading
+    title: Log In With An SSH Key — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Log In With An SSH Key
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 10m
+    topic: ssh
+    task_kind: build
+    learning_goals:
+    - Create an SSH key pair, log in to a second VM with it, give the server a short name in ~/.ssh/config
+      and copy a file to it with scp.
+    tags:
+    - linux
+    - ssh
+    - ssh-keygen
+    - scp
+    resources:
+    - name: ssh
+      url: https://manpages.ubuntu.com/manpages/noble/man1/ssh.1.html
+    - name: ssh-keygen
+      url: https://manpages.ubuntu.com/manpages/noble/man1/ssh-keygen.1.html
+    - name: ssh-copy-id
+      url: https://manpages.ubuntu.com/manpages/noble/man1/ssh-copy-id.1.html
+    - name: ssh_config
+      url: https://manpages.ubuntu.com/manpages/noble/man5/ssh_config.5.html
+    - name: scp
+      url: https://manpages.ubuntu.com/manpages/noble/man1/scp.1.html
+  - type: reading
+    title: Log In With An SSH Key — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Remote Access With SSH'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 12
+    pass_score: 70

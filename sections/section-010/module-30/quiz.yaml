@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats153-010-03
+course_id: ATS153
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Remote Access With SSH
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats153-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell the SSH client and server apart.
+  source_readings:
+  - sections/section-010/module-30/course-010-ssh-login-and-host-keys.md
+  prompt: Which program must run on the remote host so that you can log in to it with `ssh`?
+  options:
+  - id: a
+    text: '`ssh-keygen`'
+    explanation: It creates and reads keys; it does not accept connections.
+  - id: b
+    text: '`sshd`, the SSH server, listening on TCP port 22'
+    explanation: Correct. On Ubuntu it belongs to the service `ssh`.
+  - id: c
+    text: '`scp`'
+    explanation: '`scp` is a client that copies files over SSH.'
+  - id: d
+    text: '`ssh-copy-id`'
+    explanation: It installs a public key; it runs on the client.
+  correct_option: b
+  explanation: '`ssh` is the client; `sshd` is the server that accepts the connection.'
+- id: ats153-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Check a host key on the first connection.
+  source_readings:
+  - sections/section-010/module-30/course-010-ssh-login-and-host-keys.md
+  prompt: On the first connection, `ssh` asks `Are you sure you want to continue connecting (yes/no/[fingerprint])?`. What should you do?
+  options:
+  - id: a
+    text: Always answer `yes`
+    explanation: Then you would also trust a machine that pretends to be the server.
+  - id: b
+    text: Answer `no` and use a password instead
+    explanation: The question is about the server, not about your login method.
+  - id: c
+    text: Compare the fingerprint with the one the administrator reads on the server, then answer `yes`
+    explanation: Correct. The fingerprint proves that you reach the right server.
+  - id: d
+    text: Delete `~/.ssh/known_hosts` first
+    explanation: The file has no entry for this host yet; deleting it changes nothing.
+  correct_option: c
+  explanation: The administrator reads the fingerprint with `ssh-keygen -l -f /etc/ssh/ssh_host_ed25519_key.pub`.
+- id: ats153-010-03-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Manage known_hosts.
+  source_readings:
+  - sections/section-010/module-30/course-010-ssh-login-and-host-keys.md
+  prompt: 'A server was rebuilt and `ssh` now prints `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!`. The administrator confirms the new key. Which command removes the old key?'
+  options:
+  - id: a
+    text: '`ssh-keygen -R <host>`'
+    explanation: Correct. It removes the lines of that host from `~/.ssh/known_hosts`.
+  - id: b
+    text: '`ssh-keygen -F <host>`'
+    explanation: That only finds the lines of the host.
+  - id: c
+    text: '`ssh-copy-id <host>`'
+    explanation: That installs your public key on the server.
+  - id: d
+    text: '`rm ~/.ssh/id_ed25519`'
+    explanation: That deletes your own private key.
+  correct_option: a
+  explanation: '`ssh-keygen -R` removes the saved host key and keeps a copy in `known_hosts.old`.'
+- id: ats153-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell the private and the public key apart.
+  source_readings:
+  - sections/section-010/module-30/course-020-key-based-login.md
+  prompt: After `ssh-keygen -t ed25519`, which file do you copy to the server?
+  options:
+  - id: a
+    text: '`~/.ssh/id_ed25519`'
+    explanation: That is the private key; it never leaves your machine.
+  - id: b
+    text: '`~/.ssh/known_hosts`'
+    explanation: That holds the host keys of servers you visited.
+  - id: c
+    text: '`~/.ssh/config`'
+    explanation: That holds your client settings.
+  - id: d
+    text: '`~/.ssh/id_ed25519.pub`'
+    explanation: Correct. The public key may be shared.
+  correct_option: d
+  explanation: Only the `.pub` file goes to the server, into `authorized_keys`.
+- id: ats153-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Install a public key.
+  source_readings:
+  - sections/section-010/module-30/course-020-key-based-login.md
+  prompt: Where does `ssh-copy-id ops@10.30.1.20` put your public key?
+  options:
+  - id: a
+    text: In `/etc/ssh/sshd_config` on the server
+    explanation: That file holds the settings of `sshd`.
+  - id: b
+    text: In `~/.ssh/authorized_keys` of `ops` on the server
+    explanation: Correct. One public key per line.
+  - id: c
+    text: In `~/.ssh/known_hosts` on your machine
+    explanation: That file holds host keys of servers.
+  - id: d
+    text: In `/etc/ssh/ssh_host_ed25519_key.pub` on the server
+    explanation: That is the host key of the server itself.
+  correct_option: b
+  explanation: '`sshd` lets a user in when the client proves it holds the private key of a line in that user''s `authorized_keys`.'
+- id: ats153-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Write an SSH client configuration.
+  source_readings:
+  - sections/section-010/module-30/course-030-ssh-client-config.md
+  prompt: Which `~/.ssh/config` block lets `ssh depot` log in as `ops` on `10.30.1.20`?
+  options:
+  - id: a
+    text: '`Host 10.30.1.20` with `HostName depot` and `User ops`'
+    explanation: 'The names are swapped: `Host` is the short name, `HostName` the real address.'
+  - id: b
+    text: '`HostName depot` with `Host 10.30.1.20` and `User ops`'
+    explanation: A block starts with a `Host` line.
+  - id: c
+    text: '`Host depot` with `HostName 10.30.1.20` and `User ops`'
+    explanation: Correct. `ssh -G depot` shows the result.
+  - id: d
+    text: '`Host depot` with `User ops@10.30.1.20`'
+    explanation: '`User` takes only a user name.'
+  correct_option: c
+  explanation: '`Host` names the block, `HostName` is the real address and `User` the remote user.'
+- id: ats153-010-03-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Copy files with scp.
+  source_readings:
+  - sections/section-010/module-30/course-030-ssh-client-config.md
+  prompt: Which command copies `flight-manifest.txt` from your folder into the home folder of the remote user on `depot`?
+  options:
+  - id: a
+    text: '`scp flight-manifest.txt depot:`'
+    explanation: Correct. An empty path after the colon means the home folder.
+  - id: b
+    text: '`scp flight-manifest.txt depot`'
+    explanation: Without the colon, `scp` makes a local copy named `depot`.
+  - id: c
+    text: '`scp depot:flight-manifest.txt .`'
+    explanation: That copies in the other direction.
+  - id: d
+    text: '`ssh depot flight-manifest.txt`'
+    explanation: That tries to run a command named `flight-manifest.txt` on the server.
+  correct_option: a
+  explanation: A remote path has the form `host:path`; source first, target second.
