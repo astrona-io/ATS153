@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" width="820" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">The package states after install, remove and purge</title>
+  <desc id="desc">Three boxes. After apt install, dpkg -l shows ii: the program /usr/bin/starport-legacy and the configuration file /etc/starport-legacy.conf are on the disk. After apt remove, dpkg -l shows rc: the program is gone, the configuration file stays. After apt purge, dpkg has no record of the package and both files are gone.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .arrow { stroke: #5b6472; stroke-width: 1.5; fill: none; marker-end: url(#head); }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .gone { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #9aa3af; text-decoration: line-through; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <rect class="ok" x="20" y="30" width="220" height="170" rx="8"/>
+  <text class="strong" x="130" y="58" text-anchor="middle">Installed: <tspan class="code">ii</tspan></text>
+  <text class="code" x="40" y="100">/usr/bin/starport-legacy</text>
+  <text class="code" x="40" y="124">/etc/starport-legacy.conf</text>
+  <text x="130" y="170" text-anchor="middle">program and settings</text>
+  <path class="arrow" d="M240,115 L295,115"/>
+  <text class="code strong" x="268" y="102" text-anchor="middle">remove</text>
+  <rect class="ask" x="300" y="30" width="220" height="170" rx="8"/>
+  <text class="strong" x="410" y="58" text-anchor="middle">Removed: <tspan class="code">rc</tspan></text>
+  <text class="gone" x="320" y="100">/usr/bin/starport-legacy</text>
+  <text class="code" x="320" y="124">/etc/starport-legacy.conf</text>
+  <text x="410" y="170" text-anchor="middle">settings are kept</text>
+  <path class="arrow" d="M520,115 L575,115"/>
+  <text class="code strong" x="548" y="102" text-anchor="middle">purge</text>
+  <rect class="box" x="580" y="30" width="220" height="170" rx="8"/>
+  <text class="strong" x="690" y="58" text-anchor="middle">Purged: no record</text>
+  <text class="gone" x="600" y="100">/usr/bin/starport-legacy</text>
+  <text class="gone" x="600" y="124">/etc/starport-legacy.conf</text>
+  <text x="690" y="170" text-anchor="middle">nothing is left</text>
+  <text class="label" x="20" y="235">apt purge also works on an installed package: it removes both at once.</text>
+</svg>

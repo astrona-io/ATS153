@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats153-010-02
+course_id: ATS153
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Disks, Partitions And Mounts
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats153-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find a disk by a stable name.
+  source_readings:
+  - sections/section-010/module-20/course-010-disks-and-partitions.md
+  prompt: Why should a script use `/dev/disk/by-id/virtio-cargo-disk` instead of `/dev/vdb`?
+  options:
+  - id: a
+    text: '`/dev/vdb` only works for `root`'
+    explanation: Both names point to the same device file with the same permissions.
+  - id: b
+    text: The short name can change when disks are added or removed
+    explanation: Correct. The by-id name comes from the serial number and stays the same.
+  - id: c
+    text: '`/dev/vdb` is a partition, not a disk'
+    explanation: '`vdb` is the whole disk; `vdb1` would be a partition.'
+  - id: d
+    text: The by-id name makes the disk faster
+    explanation: Both names reach the same device.
+  correct_option: b
+  explanation: Short names follow the order in which disks are found; the names in `/dev/disk/by-id/` follow the serial number.
+- id: ats153-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read parted output for a new disk.
+  source_readings:
+  - sections/section-010/module-20/course-010-disks-and-partitions.md
+  prompt: '`sudo parted /dev/disk/by-id/virtio-cargo-disk print` prints `Error: /dev/vdb: unrecognised disk label`. What does it mean?'
+  options:
+  - id: a
+    text: The disk is broken
+    explanation: The disk works; it has no partition table yet.
+  - id: b
+    text: The disk has no partition table yet
+    explanation: Correct. Create one with `mklabel gpt`.
+  - id: c
+    text: The disk needs a file system label from `mkfs.ext4 -L`
+    explanation: Here "disk label" means the partition table, not a file system label.
+  - id: d
+    text: '`parted` needs `--script` to read the disk'
+    explanation: '`--script` only stops `parted` from asking questions.'
+  correct_option: b
+  explanation: A new disk has no partition table, which `parted` calls a disk label.
+- id: ats153-010-02-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Create a partition with parted.
+  source_readings:
+  - sections/section-010/module-20/course-010-disks-and-partitions.md
+  prompt: Which command creates one partition over the whole disk, after the partition table exists?
+  options:
+  - id: a
+    text: '`sudo parted --script <disk> mklabel gpt`'
+    explanation: That writes a new, empty partition table.
+  - id: b
+    text: '`sudo mkfs.ext4 <disk>`'
+    explanation: That creates a file system on the whole disk, without a partition.
+  - id: c
+    text: '`sudo parted --script <disk> mkpart cargo ext4 1MiB 100%`'
+    explanation: Correct. It creates partition 1 from 1 MiB to the end.
+  - id: d
+    text: '`sudo mount <disk> /mnt/cargo`'
+    explanation: That attaches a file system; it creates nothing.
+  correct_option: c
+  explanation: '`mkpart` takes a name, a type hint, a start and an end; `100%` means the end of the disk.'
+- id: ats153-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell partitions and file systems apart.
+  source_readings:
+  - sections/section-010/module-20/course-020-filesystems-and-mounting.md
+  prompt: You created partition 1, but `sudo mount <partition> /mnt/cargo` fails with `wrong fs type`. What is missing?
+  options:
+  - id: a
+    text: A file system on the partition, created with `mkfs.ext4`
+    explanation: Correct. A partition is only a range of the disk until it is formatted.
+  - id: b
+    text: A line in `/etc/fstab`
+    explanation: '`mount` with a device and a folder does not need `/etc/fstab`.'
+  - id: c
+    text: A second partition
+    explanation: One partition is enough.
+  - id: d
+    text: '`sudo systemctl daemon-reload`'
+    explanation: That only makes systemd read `/etc/fstab` again.
+  correct_option: a
+  explanation: The order is partition table, partition, file system, then mount.
+- id: ats153-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Check a mount.
+  source_readings:
+  - sections/section-010/module-20/course-020-filesystems-and-mounting.md
+  prompt: Which command shows the device, the type and the options of the file system mounted at `/mnt/cargo`?
+  options:
+  - id: a
+    text: '`lsblk -d /mnt/cargo`'
+    explanation: '`lsblk` takes devices, not folders.'
+  - id: b
+    text: '`blkid /mnt/cargo`'
+    explanation: '`blkid` reads devices, not mount points.'
+  - id: c
+    text: '`parted /mnt/cargo print`'
+    explanation: '`parted` works on disks.'
+  - id: d
+    text: '`findmnt /mnt/cargo`'
+    explanation: Correct. It prints the target, the source, the type and the options.
+  correct_option: d
+  explanation: '`findmnt` shows what is mounted at a folder; `df -h` adds the size and free space.'
+- id: ats153-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Write an fstab line.
+  source_readings:
+  - sections/section-010/module-20/course-030-mounting-at-boot.md
+  prompt: Which `/etc/fstab` line mounts the cargo file system at boot and still lets the server start when the disk is missing?
+  options:
+  - id: a
+    text: '`/dev/vdb1 /mnt/cargo ext4 defaults 0 2`'
+    explanation: The short name can change, and without `nofail` a missing disk stops the boot.
+  - id: b
+    text: '`UUID=<uuid> /mnt/cargo ext4 defaults,nofail 0 2`'
+    explanation: Correct. The UUID stays the same, and `nofail` keeps the boot going.
+  - id: c
+    text: '`UUID=<uuid> /mnt/cargo ext4 defaults 0 1`'
+    explanation: Without `nofail` a missing disk stops the boot, and check order `1` is for the root file system.
+  - id: d
+    text: '`/mnt/cargo UUID=<uuid> ext4 defaults,nofail 0 2`'
+    explanation: The device comes first, then the mount point.
+  correct_option: b
+  explanation: Name the device by `UUID=`, and add `nofail` to every disk the system does not need to start.
+- id: ats153-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Test /etc/fstab before a reboot.
+  source_readings:
+  - sections/section-010/module-20/course-030-mounting-at-boot.md
+  prompt: You added a line to `/etc/fstab`. Which commands check it without a reboot?
+  options:
+  - id: a
+    text: '`sudo parted --script <disk> print`'
+    explanation: That only shows the partition table.
+  - id: b
+    text: '`sudo mkfs.ext4 -L cargo <partition>`'
+    explanation: That formats the partition again and erases it.
+  - id: c
+    text: '`sudo systemctl daemon-reload`, then `sudo findmnt --verify` and `sudo mount -a`'
+    explanation: Correct. They reload the file, check every line and mount what is missing.
+  - id: d
+    text: '`sudo umount -a`'
+    explanation: That unmounts file systems; it checks nothing.
+  correct_option: c
+  explanation: '`findmnt --verify` checks every line, and `mount -a` mounts the file systems the way the boot does.'

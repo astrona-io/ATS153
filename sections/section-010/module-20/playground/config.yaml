@@ -1,0 +1,29 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-153-playground-010-02
+  docs:
+    guide: docs/overview.md
+# One Ubuntu 24.04 VM. The image reference below is the only place to change
+# when the course moves to another base image.
+runtime:
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+    # The empty data disk the module partitions, at
+    # /dev/disk/by-id/virtio-cargo-disk inside the VM.
+    extraDisks:
+    - sizeGB: 1
+      serial: cargo-disk
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: bootstrap/setup.sh
+teardown:
+  keepCluster: false

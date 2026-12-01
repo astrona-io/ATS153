@@ -1,0 +1,48 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-153-playground-010-03
+  docs:
+    guide: docs/overview.md
+# Two Ubuntu 24.04 VMs on the network 10.30.1.0/24. The learner works on
+# workstation; server holds the user ops. No sshAccess: the learner sets up
+# the SSH keys. The image reference appears once per VM.
+runtime:
+  type: qemu
+  networks:
+  - name: lab
+    cidr: 10.30.1.0/24
+  qemu:
+  - name: workstation
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: lab
+      ipv4: 10.30.1.10
+    bootstrap:
+      init:
+      - name: seed-workstation
+        type: file
+        source: bootstrap/workstation.sh
+  - name: server
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 1
+    memoryMB: 1024
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: lab
+      ipv4: 10.30.1.20
+    bootstrap:
+      init:
+      - name: seed-server
+        type: file
+        source: bootstrap/server.sh
+teardown:
+  keepCluster: false

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 280" width="820" height="280" role="img" aria-labelledby="title desc">
+  <title id="title">Key-based login with ssh</title>
+  <desc id="desc">ssh-keygen creates a key pair on the workstation: the private key ~/.ssh/id_ed25519 stays there, and the public key ~/.ssh/id_ed25519.pub is copied by ssh-copy-id into ~/.ssh/authorized_keys of the user ops on the server. At login, sshd checks that the client holds the private key that matches a line in authorized_keys.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .arrow { stroke: #5b6472; stroke-width: 1.5; fill: none; marker-end: url(#head); }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <text class="label" x="30" y="30">workstation, user student</text>
+  <text class="label" x="530" y="30">server, user ops</text>
+  <rect class="ask" x="30" y="45" width="260" height="70" rx="8"/>
+  <text class="code strong" x="160" y="75" text-anchor="middle">~/.ssh/id_ed25519</text>
+  <text x="160" y="100" text-anchor="middle">private key, never leaves</text>
+  <rect class="ok" x="30" y="150" width="260" height="70" rx="8"/>
+  <text class="code strong" x="160" y="180" text-anchor="middle">~/.ssh/id_ed25519.pub</text>
+  <text x="160" y="204" text-anchor="middle">public key</text>
+  <rect class="ok" x="530" y="150" width="260" height="70" rx="8"/>
+  <text class="code strong" x="660" y="180" text-anchor="middle">~/.ssh/authorized_keys</text>
+  <text x="660" y="204" text-anchor="middle">one public key per line</text>
+  <path class="arrow" d="M290,185 L526,185"/>
+  <text x="408" y="175" text-anchor="middle" class="code">ssh-copy-id</text>
+  <rect class="box" x="530" y="45" width="260" height="70" rx="8"/>
+  <text class="code strong" x="660" y="75" text-anchor="middle">sshd</text>
+  <text x="660" y="100" text-anchor="middle">checks the key at login</text>
+  <path class="arrow" d="M290,80 L526,80"/>
+  <text x="408" y="70" text-anchor="middle">proof with the private key</text>
+  <path class="arrow" d="M660,150 L660,119"/>
+  <text x="410" y="260" text-anchor="middle">ssh-keygen creates both keys. Only the public key is copied to the server.</text>
+</svg>

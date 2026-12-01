@@ -1,0 +1,86 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-153-lab-010-03-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # Two Ubuntu 24.04 VMs on the lab network 10.30.1.0/24. workstation is the
+  # learner's VM and the grading VM; server holds the user ops. No sshAccess:
+  # the learner sets up the SSH keys. The image reference appears once per VM.
+  type: qemu
+  networks:
+  - name: lab
+    cidr: 10.30.1.0/24
+  qemu:
+  - name: workstation
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: lab
+      ipv4: 10.30.1.10
+    bootstrap:
+      init:
+      - name: seed-workstation
+        type: file
+        source: vm/install.sh
+    validation:
+      scripts:
+      - name: key-pair
+        description: "student has an Ed25519 key pair in ~/.ssh/id_ed25519 with an empty passphrase"
+        type: file
+        source: vm/validate-key-pair.sh
+        points: 1
+      - name: key-login
+        description: "ops@10.30.1.20 accepts the key of student without a password"
+        type: file
+        source: vm/validate-key-login.sh
+        points: 1
+      - name: ssh-config
+        description: "The name depot in ~/.ssh/config logs in as ops on 10.30.1.20"
+        type: file
+        source: vm/validate-ssh-config.sh
+        points: 1
+      - name: copy-file
+        description: "flight-manifest.txt is in the home folder of ops on 10.30.1.20 with the same content"
+        type: file
+        source: vm/validate-copy-file.sh
+        points: 1
+  - name: server
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 1
+    memoryMB: 1024
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: lab
+      ipv4: 10.30.1.20
+    bootstrap:
+      init:
+      - name: seed-server
+        type: file
+        source: bootstrap/server.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
