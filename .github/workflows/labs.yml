@@ -152,6 +152,14 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y qemu-system-x86 qemu-utils genisoimage acl
           test -c /dev/kvm
+          # A udev rule keeps /dev/kvm open to the runner user. A plain ACL is
+          # lost when udev handles the device again, which happens while a
+          # lab with several VMs starts its second VM.
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm-runner.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo udevadm settle
           sudo setfacl -m "u:$(id -un):rw" /dev/kvm
           test -r /dev/kvm && test -w /dev/kvm
           # QEMU user-mode networking originates traffic from the runner.
