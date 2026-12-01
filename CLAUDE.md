@@ -53,8 +53,8 @@ Strict guidelines:
   family). Where Fedora or RHEL differ (`dnf` and `rpm` for packages, the
   `wheel` group for `sudo`, package names, `mandb` runs), add a short
   `> [!NOTE]` with the Fedora/RHEL equivalent.
-- **Why this matters for cloud native.** Where it helps, end a part with a
-  short `> [!TIP]` that starts with "**Why this matters for cloud native:**"
+- **Why this matters for Cloud Native.** Where it helps, end a part with a
+  short `> [!TIP]` that starts with "**Why this matters for Cloud Native:**"
   and links the topic to containers or Kubernetes (containers share the
   kernel, `kubectl exec` opens a shell, the user a container runs as, process
   signals on Pod shutdown, container logs).

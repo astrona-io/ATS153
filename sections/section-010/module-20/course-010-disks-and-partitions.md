@@ -146,7 +146,7 @@ The disk still has its empty GPT table. Create the partition again with the same
 > Fedora and RHEL use the same `lsblk`, `parted` and `/dev/disk/by-id/` names. On real hardware, the disks are often named `sda` (SATA and SCSI disks) or `nvme0n1` (NVMe disks), and a partition of an NVMe disk is `nvme0n1p1`. `fdisk` and `gdisk` are other tools that change partition tables.
 
 > [!TIP]
-> **Why this matters for cloud native:** A Kubernetes node often has a separate disk for container data, such as `/var/lib/containerd`. Storage drivers of a cluster find and partition such disks with the same tools, and they use the stable names, because the short names can change between nodes.
+> **Why this matters for Cloud Native:** A Kubernetes node often has a separate disk for container data, such as `/var/lib/containerd`. Storage drivers of a cluster find and partition such disks with the same tools, and they use the stable names, because the short names can change between nodes.
 
 You can now list disks with `lsblk`, find a disk by its stable name in `/dev/disk/by-id/`, and create a GPT partition table and a partition with `parted`. The partition holds no files yet: it needs a file system first.
 

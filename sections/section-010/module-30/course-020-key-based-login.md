@@ -114,7 +114,7 @@ To take the access away, delete your line from `authorized_keys` on the server. 
 > Fedora and RHEL use the same `ssh-keygen`, `ssh-copy-id` and `authorized_keys`. When SELinux is on, a hand-made `~/.ssh` folder can have the wrong security label; `restorecon -R ~/.ssh` fixes it. `ssh-copy-id` sets it right on its own.
 
 > [!TIP]
-> **Why this matters for cloud native:** Cloud virtual machines and Kubernetes nodes usually allow only key-based login. You give the cloud provider your public key when you create the machine, and it writes the key into `authorized_keys` at the first boot.
+> **Why this matters for Cloud Native:** Cloud virtual machines and Kubernetes nodes usually allow only key-based login. You give the cloud provider your public key when you create the machine, and it writes the key into `authorized_keys` at the first boot.
 
 You can now create an Ed25519 key pair with `ssh-keygen`, tell the private and the public key apart, install the public key on a server with `ssh-copy-id`, and log in without a password.
 

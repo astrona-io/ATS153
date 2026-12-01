@@ -220,7 +220,7 @@ sudo apt remove starport-beacon
 > On Fedora and RHEL, `sudo dnf install <name>` and `sudo dnf remove <name>` install and remove packages. `rpm -qa` lists installed packages, `rpm -ql <name>` lists the files of a package and `rpm -qf <file>` names the package that owns a file. `dnf remove` keeps changed configuration files as `.rpmsave` copies, so there is no separate purge.
 
 > [!TIP]
-> **Why this matters for cloud native:** Every package in a container image is code that can have security bugs. Install only what the container needs, and remove build tools before the image is finished. `dpkg -l` inside a running container (`kubectl exec <pod> -- dpkg -l`) shows exactly which packages it carries.
+> **Why this matters for Cloud Native:** Every package in a container image is code that can have security bugs. Install only what the container needs, and remove build tools before the image is finished. `dpkg -l` inside a running container (`kubectl exec <pod> -- dpkg -l`) shows exactly which packages it carries.
 
 You can now install a package with `apt install`, check it with `dpkg -l`, `dpkg -L` and `dpkg -S`, and choose between `apt remove`, which keeps the configuration files, and `apt purge`, which removes them too.
 

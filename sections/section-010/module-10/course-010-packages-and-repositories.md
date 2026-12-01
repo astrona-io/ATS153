@@ -185,7 +185,7 @@ Add the line again before you go on, because the next page installs a package fr
 > Fedora and RHEL use `.rpm` packages, `rpm` as the low-level tool and `dnf` as the package manager. Repositories are files in `/etc/yum.repos.d/`. `dnf search`, `dnf info` and `dnf repolist` match `apt search`, `apt show` and the list of repositories, and `dnf` refreshes its lists on its own.
 
 > [!TIP]
-> **Why this matters for cloud native:** A container image is built from the packages of a distribution. A `Dockerfile` line such as `RUN apt-get update && apt-get install -y curl` uses exactly this flow, so every container you build depends on the repositories in its sources list.
+> **Why this matters for Cloud Native:** A container image is built from the packages of a distribution. A `Dockerfile` line such as `RUN apt-get update && apt-get install -y curl` uses exactly this flow, so every container you build depends on the repositories in its sources list.
 
 You now know that a package is a `.deb` file with control data, that a repository is a set of packages with an index, and that `apt` works only with the repositories in `/etc/apt/sources.list.d/` after `apt update` has read them. With the repository in place, the next step is to install from it.
 

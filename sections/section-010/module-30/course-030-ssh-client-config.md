@@ -94,7 +94,7 @@ Remove the copies on both machines. `ssh depot rm flight-manifest.txt` deletes t
 > Fedora and RHEL use the same `~/.ssh/config` and `scp`. Newer releases of OpenSSH, on Ubuntu too, send `scp` copies over the SFTP protocol, but the commands stay the same. `rsync -e ssh` is another common way to copy over SSH.
 
 > [!TIP]
-> **Why this matters for cloud native:** `kubectl cp` copies files into and out of a container in the same `source target` form as `scp`, and a `~/.ssh/config` with one `Host` block per cluster node keeps node access short.
+> **Why this matters for Cloud Native:** `kubectl cp` copies files into and out of a container in the same `source target` form as `scp`, and a `~/.ssh/config` with one `Host` block per cluster node keeps node access short.
 
 You can now give a host a short name with a `Host` block in `~/.ssh/config`, check the result with `ssh -G`, and copy files in both directions with `scp`.
 

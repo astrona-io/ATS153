@@ -129,7 +129,7 @@ The next login asks the host key question again. Log in once more and answer `ye
 > Fedora and RHEL use the same OpenSSH client and server. The service is called `sshd` there (`systemctl status sshd`), and the package of the server is `openssh-server`, which you install with `sudo dnf install openssh-server`.
 
 > [!TIP]
-> **Why this matters for cloud native:** You reach the nodes of a Kubernetes cluster with SSH when `kubectl` is not enough, for example to read the kubelet log with `journalctl`. Cloud providers show the host key fingerprint of a new virtual machine in its console output, so you can check it on the first login.
+> **Why this matters for Cloud Native:** You reach the nodes of a Kubernetes cluster with SSH when `kubectl` is not enough, for example to read the kubelet log with `journalctl`. Cloud providers show the host key fingerprint of a new virtual machine in its console output, so you can check it on the first login.
 
 You now know that `ssh` is the client and `sshd` the server, how to log in with `ssh user@host` and run one command on a host, why `ssh` asks about the host key, and how `~/.ssh/known_hosts` remembers it.
 

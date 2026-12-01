@@ -144,7 +144,7 @@ GPT keeps a copy of its table at the end of the disk, so `wipefs` erases two `gp
 > Fedora and RHEL use the same `/etc/fstab` format, `findmnt --verify` and `systemctl daemon-reload`. A line for an XFS file system has `xfs` in the third field and `0` in the sixth, because XFS is not checked by `fsck` at boot.
 
 > [!TIP]
-> **Why this matters for cloud native:** On a Kubernetes node, `/etc/fstab` mounts the disks the node itself needs, such as the container data disk. The kubelet mounts the volumes of Pods on its own at run time; they never appear in `/etc/fstab`.
+> **Why this matters for Cloud Native:** On a Kubernetes node, `/etc/fstab` mounts the disks the node itself needs, such as the container data disk. The kubelet mounts the volumes of Pods on its own at run time; they never appear in `/etc/fstab`.
 
 You now know the six fields of an `/etc/fstab` line, why the device is named by UUID, why `nofail` protects the boot, and how `findmnt --verify`, `systemctl daemon-reload` and `mount -a` test a new line before the next reboot.
 

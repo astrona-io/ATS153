@@ -125,7 +125,7 @@ ls /mnt/cargo
 > Fedora and RHEL use the same `mount`, `umount`, `findmnt` and `blkid`. RHEL formats new disks with XFS by default (`sudo mkfs.xfs -L cargo <device>`), and Fedora Workstation uses Btrfs. ext4 works on both.
 
 > [!TIP]
-> **Why this matters for cloud native:** A container sees its own tree of folders, built from mounts. A Kubernetes volume is a file system that the kubelet (the agent on each node) mounts into the container. `kubectl exec <pod> -- df -h` shows those mounts from inside the container.
+> **Why this matters for Cloud Native:** A container sees its own tree of folders, built from mounts. A Kubernetes volume is a file system that the kubelet (the agent on each node) mounts into the container. `kubectl exec <pod> -- df -h` shows those mounts from inside the container.
 
 You can now create an ext4 file system with `mkfs.ext4`, read its UUID and label with `blkid`, mount it with `mount`, check it with `findmnt` and `df`, and detach it with `umount`.
 
